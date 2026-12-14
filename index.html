@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>가전·시스템에어컨 구독(렌탈) vs 일시불 비교 계산기 | 지앤제이시스템</title>
+<meta name="description" content="월 렌탈료와 기기 구매가만 넣으면 36·48·60개월 총액, 제휴카드 할인, 무상 A/S·케어, 사업자 경비처리까지 반영해 구독과 일시불 중 어느 쪽이 유리한지 바로 계산합니다. 회원가입·개인정보 입력 없음.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0B2239">
+<link rel="canonical" href="https://gnjsystem.github.io/memory/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="가전 구독 vs 일시불, 총액으로 비교하기">
+<meta property="og:description" content="월 렌탈료·구매가만 넣으면 3년·5년 총액과 손익분기점이 바로 나옵니다. 지앤제이시스템 무료 계산기.">
+<meta property="og:url" content="https://gnjsystem.github.io/memory/">
+<meta property="og:image" content="https://gnjsystem.github.io/memory/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --navy:#0B2239; --ink:#22364B; --body:#45596E;
+  --teal:#0D9488; --teal-d:#0A6B62; --teal-soft:#E7F6F3;
+  --blue:#0070F3; --blue-soft:#EAF2FE;
+  --orange:#F97316; --orange-soft:#FFF3E8;
+  --amber:#B45309;
+  --line:#E4E9F0; --line-2:#EFF3F7;
+  --bg:#F7F9FB; --white:#fff; --muted:#6B7F94; --faint:#94A6B8;
+  --shadow:0 1px 2px rgba(11,34,57,.04), 0 8px 24px rgba(11,34,57,.06);
+  --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+  color:var(--body); background:var(--bg); font-size:16px; line-height:1.6;
+  word-break:keep-all; -webkit-text-size-adjust:100%;
+  font-feature-settings:"tnum" 0;
+}
+h1,h2,h3,p,ul,ol{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+/* ---------- header ---------- */
+header{background:var(--white);border-bottom:1px solid var(--line)}
+header .wrap{padding-top:18px;padding-bottom:22px}
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--navy);font-size:14.5px;letter-spacing:-.01em}
+.mark{width:26px;height:26px;border-radius:8px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:900;letter-spacing:.02em}
+.brand small{display:block;font-weight:600;color:var(--faint);font-size:10.5px;letter-spacing:.14em;margin-top:1px}
+.toplinks{display:flex;gap:8px;flex-wrap:wrap}
+.toplinks a{font-size:12.5px;font-weight:700;color:var(--body);border:1px solid var(--line);border-radius:99px;padding:6px 12px;white-space:nowrap}
+.toplinks a.strong{background:var(--navy);color:#fff;border-color:var(--navy)}
+h1{font-size:clamp(24px,4.6vw,36px);line-height:1.28;letter-spacing:-.035em;color:var(--navy);font-weight:900;margin:22px 0 0;max-width:20em}
+h1 .hl{color:var(--teal)}
+header .lead{margin-top:10px;font-size:14.5px;line-height:1.78;color:var(--muted);max-width:44em}
+.badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.badges span{font-size:11.5px;font-weight:700;color:var(--teal-d);background:var(--teal-soft);border-radius:99px;padding:5px 11px}
+.badges span.n{color:#42566B;background:#F1F5F9}
+
+/* ---------- layout ---------- */
+main{padding:22px 0 40px}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+.grid > *{min-width:0}
+.col-input,.col-result{min-width:0}
+@media (min-width:960px){
+  .grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:22px;align-items:start}
+  .col-result{position:sticky;top:18px}
+}
+
+/* ---------- card ---------- */
+.card{background:var(--white);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;margin-top:14px;border:1px solid rgba(228,233,240,.7)}
+.card:first-child{margin-top:0}
+.step{display:flex;align-items:baseline;gap:9px;margin-bottom:4px}
+.step b{flex:none;width:23px;height:23px;border-radius:8px;background:var(--navy);color:#fff;font-size:11.5px;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;position:relative;top:2px}
+.step h2{font-size:17px;font-weight:800;color:var(--navy);letter-spacing:-.025em}
+.step em{font-style:normal;font-size:12px;color:var(--faint);font-weight:600}
+@media (max-width:520px){.toplinks{display:none}.step{flex-wrap:wrap}.step h2{flex:1}.step em{flex-basis:100%;margin-left:32px;margin-top:1px}}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 14px}
+.hint b{color:var(--body);font-weight:700}
+
+/* ---------- chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--body);border-radius:12px;padding:10px 13px;
+  font-size:13.5px;font-weight:700;cursor:pointer;line-height:1.2;transition:border-color .15s,background .15s,color .15s}
+.chip:hover{border-color:#C9D6E3}
+.chip[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);color:var(--teal-d)}
+
+/* ---------- segmented ---------- */
+.seg{display:inline-flex;background:#F1F5F9;border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap;max-width:100%}
+.seg button{border:0;background:transparent;color:var(--muted);border-radius:9px;padding:8px 15px;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+@media (max-width:400px){.seg button{padding:8px 11px;font-size:13px}}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(11,34,57,.12)}
+
+/* ---------- fields ---------- */
+.fields{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media (min-width:560px){.fields.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:379px){.cmp{grid-template-columns:minmax(0,1fr)}.cmpcard .amount{font-size:20px}}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--body);margin-bottom:5px}
+.field label span{font-weight:600;color:var(--faint);font-size:11.5px;margin-left:4px}
+.inputbox{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:11px;background:#fff;padding:0 12px;
+  transition:border-color .15s,box-shadow .15s}
+.inputbox:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,148,136,.10)}
+.inputbox input{flex:1;min-width:0;border:0;background:transparent;padding:11px 0;font-size:16px;font-weight:700;color:var(--navy);
+  font-family:inherit;outline:none;text-align:right;letter-spacing:.01em}
+.inputbox input::placeholder{color:#B7C4D2;font-weight:600}
+.inputbox .unit{font-size:12.5px;color:var(--faint);font-weight:700;flex:none}
+.fhint{font-size:11.5px;color:var(--faint);margin-top:5px;line-height:1.5}
+
+/* toggle row */
+.togglerow{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff;margin-top:2px}
+.togglerow .t{font-size:13.5px;font-weight:700;color:var(--body);flex:1;min-width:0}
+.togglerow .t small{display:block;font-size:11.5px;font-weight:600;color:var(--faint);margin-top:1px}
+.switch{flex:none;width:46px;height:27px;border-radius:99px;background:#D7E0EA;border:0;position:relative;cursor:pointer;transition:background .18s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 3px rgba(11,34,57,.22);transition:transform .18s}
+.switch[aria-checked="true"]{background:var(--teal)}
+.switch[aria-checked="true"]::after{transform:translateX(19px)}
+
+/* notice */
+.notice{display:none;align-items:flex-start;gap:10px;background:var(--orange-soft);border:1px solid #FFE0C7;border-radius:11px;padding:10px 12px;margin-bottom:12px}
+.notice.on{display:flex}
+.notice p{font-size:12px;color:#8A4B12;line-height:1.55}
+.notice button{flex:none;border:0;background:#fff;border:1px solid #FFD3B0;color:#8A4B12;border-radius:8px;padding:4px 8px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+
+/* ---------- result ---------- */
+.result{padding:20px}
+.rtitle{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.rtitle h2{font-size:15px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.rtitle .live{font-size:11px;font-weight:700;color:var(--faint);display:flex;align-items:center;gap:5px}
+.rtitle .live i{width:6px;height:6px;border-radius:50%;background:#CBD8E4;display:block}
+body.ready .rtitle .live i{background:var(--teal);box-shadow:0 0 0 3px rgba(13,148,136,.14)}
+
+.verdict{border-radius:14px;padding:16px 17px;background:#F4F7FA;border:1px solid var(--line-2);transition:background .2s,border-color .2s}
+.verdict.rent{background:linear-gradient(180deg,#EAF8F5,#F4FBFA);border-color:#CBEBE4}
+.verdict.buy{background:linear-gradient(180deg,#ECF3FE,#F6FAFF);border-color:#CFE2FB}
+.verdict.same{background:linear-gradient(180deg,#FFF7EC,#FFFAF3);border-color:#FFE6C4}
+.vlabel{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:-.01em;color:var(--muted)}
+.verdict.rent .vlabel{color:var(--teal-d)}
+.verdict.buy .vlabel{color:#0B4EA8}
+.verdict.same .vlabel{color:var(--amber)}
+.vmain{display:block;font-size:clamp(24px,5.6vw,31px);font-weight:900;color:var(--navy);letter-spacing:-.04em;margin-top:5px;line-height:1.2}
+.vsub{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.55}
+
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.cmpcard{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;position:relative;overflow:hidden}
+.cmpcard .cap{font-size:11.5px;font-weight:800;letter-spacing:.01em;color:var(--faint);display:flex;align-items:center;gap:5px}
+.cmpcard .cap i{width:7px;height:7px;border-radius:2px;display:block;background:var(--blue)}
+.cmpcard.rentcard .cap i{background:var(--teal)}
+.cmpcard.win{border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,148,136,.08)}
+.cmpcard.buywin{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,112,243,.07)}
+.badgew{position:absolute;top:0;right:0;font-size:10px;font-weight:800;color:#fff;background:var(--teal);padding:3px 8px;border-radius:0 0 0 9px}
+.cmpcard.buywin .badgew{background:var(--blue)}
+.cmpcard .amount{font-size:clamp(18px,4vw,22px);font-weight:900;color:var(--navy);letter-spacing:-.03em;margin-top:8px;line-height:1.2}
+.cmpcard .amount small{font-size:12px;font-weight:700;color:var(--faint);margin-left:2px;letter-spacing:0}
+.cmpcard .sub{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+.cmpcard .sub b{color:var(--body);font-weight:800}
+
+.bars{margin-top:16px}
+.bar{margin-top:9px}
+.bar .bl{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.bar .bl b{color:var(--body);font-weight:800}
+.track{height:11px;border-radius:99px;background:#EFF4F8;overflow:hidden}
+.fill{height:100%;border-radius:99px;width:0;transition:width .45s cubic-bezier(.4,0,.2,1)}
+.fill.buy{background:linear-gradient(90deg,#2E8BF5,#0070F3)}
+.fill.rent{background:linear-gradient(90deg,#2CC0AE,#0D9488)}
+
+.bd{margin-top:16px;border-top:1px solid var(--line-2)}
+.bd .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line-2);font-size:12.5px}
+.bd .row span{color:var(--muted);font-weight:600}
+.bd .row b{color:var(--body);font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.bd .row.head span,.bd .row.head b{color:var(--navy);font-weight:800;font-size:12px;letter-spacing:.01em}
+
+.sum{margin-top:14px;font-size:12.8px;line-height:1.7;color:var(--body);background:#FAFBFC;border:1px dashed #DEE6EE;border-radius:12px;padding:12px 13px}
+.sum b{color:var(--navy)}
+.sum .k{color:var(--teal-d);font-weight:800}
+.sum .k2{color:#0B4EA8;font-weight:800}
+.rbtns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.rbtns button{border:1px solid var(--line);background:#fff;color:var(--body);border-radius:10px;padding:9px 13px;font-size:12.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.rbtns button:hover{border-color:#C9D6E3}
+.rbtns button.ghost{border:0;background:#F4F7FA;color:var(--muted)}
+
+details.method{margin-top:12px;border-top:1px solid var(--line-2);padding-top:10px}
+details.method summary{font-size:12px;font-weight:800;color:var(--muted);cursor:pointer;list-style:none}
+details.method summary::-webkit-details-marker{display:none}
+details.method summary::before{content:"＋ ";color:var(--faint)}
+details.method[open] summary::before{content:"－ "}
+details.method .mbody{font-size:11.8px;line-height:1.75;color:var(--muted);margin-top:8px}
+details.method .mbody code{background:#F2F6FA;border-radius:5px;padding:1px 5px;font-size:11px;color:var(--body)}
+details.method .mbody li{margin-left:-14px;list-style:none;padding-left:0}
+
+/* ---------- cta ---------- */
+.cta{background:var(--navy);border-radius:18px;padding:26px 22px;margin-top:26px;color:#fff;position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(13,148,136,.22)}
+.cta h2{font-size:19px;font-weight:900;letter-spacing:-.03em;line-height:1.35;position:relative}
+.cta p{font-size:13px;color:#BFD2E4;margin-top:8px;max-width:40em;position:relative}
+.ctabtn{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px;position:relative}
+.ctabtn a{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:12px;padding:13px 18px;font-size:14px;font-weight:800;min-height:48px}
+.ctabtn a.p1{background:var(--teal);color:#fff}
+.ctabtn a.p2{background:#fff;color:var(--navy)}
+.ctabtn a.p3{background:rgba(255,255,255,.10);color:#E7EFF7;border:1px solid rgba(255,255,255,.18)}
+.cta .tel{font-size:12px;color:#9FB7CC;margin-top:12px;position:relative}
+.disc{margin-top:18px;font-size:11.5px;line-height:1.7;color:var(--faint)}
+.disc b{color:var(--muted)}
+
+/* ---------- mobile bar ---------- */
+.mbar{display:none}
+@media (max-width:959px){
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);
+    backdrop-filter:saturate(1.4) blur(10px);border-top:1px solid var(--line);
+    padding:9px 14px calc(9px + env(safe-area-inset-bottom));gap:9px;align-items:center}
+  .mbar .mtext{flex:1;min-width:0;font-size:11.5px;font-weight:800;color:var(--navy);line-height:1.3;overflow:hidden}
+  .mbar .mtext small{display:block;font-size:10.5px;font-weight:600;color:var(--faint);margin-top:1px}
+  .mbar a{flex:none;border-radius:11px;padding:11px 14px;font-size:13px;font-weight:800;min-height:44px;display:inline-flex;align-items:center}
+  .mbar a.call{background:var(--teal);color:#fff}
+  .mbar a.top{background:#F1F5F9;color:var(--body)}
+  main{padding-bottom:78px}
+}
+@media print{.mbar,.cta,.toplinks{display:none!important}.col-result{position:static}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brandrow">
+      <div class="brand">
+        <span class="mark">GNJ</span>
+        <span>지앤제이시스템<small>GNJ SYSTEM</small></span>
+      </div>
+      <nav class="toplinks">
+        <a href="tel:050713496296">전화 상담</a>
+        <a class="strong" href="https://pf.kakao.com/_Fgpuxj/chat" target="_blank" rel="noopener">카카오톡 상담</a>
+      </nav>
+    </div>
+    <h1>가전·시스템에어컨<br><span class="hl">구독(렌탈) vs 일시불</span>, 총액으로 비교하세요</h1>
+    <p class="lead">월 렌탈료와 기기 구매가만 넣으면 36·48·60개월 <b>총 납부액</b>과 <b>월 환산 비용</b>,
+      <b>손익분기점</b>까지 한 번에 계산합니다. 제휴카드 할인·무상 A/S·사업자 경비처리도 반영됩니다.</p>
+    <div class="badges">
+      <span>회원가입 없음</span>
+      <span>개인정보 입력 없음</span>
+      <span class="n">금액은 직접 입력</span>
+      <span class="n">견적서 없이 1분</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <div class="grid">
+
+    <!-- ============ INPUT COLUMN ============ -->
+    <div class="col-input">
+
+      <!-- step 1 -->
+      <section class="card" aria-labelledby="s1">
+        <div class="step"><b>1</b><h2 id="s1">품목 선택</h2><em>품목을 고르면 예시 값이 채워집니다</em></div>
+        <p class="hint">아래 <b>예시 금액은 계산 방법을 보여주기 위한 임의 값</b>입니다. 실제 견적서 금액으로 바꿔 주세요.</p>
+        <div class="notice" id="exNotice">
+          <p><b>예시 금액이 입력되어 있습니다.</b> 실제 견적·계약 금액으로 수정하면 결과가 바로 갱신됩니다.</p>
+          <button type="button" id="clearEx">예시 비우기</button>
+        </div>
+        <div class="chips" id="presetChips" role="group" aria-label="품목 선택"></div>
+      </section>
+
+      <!-- step 2 -->
+      <section class="card" aria-labelledby="s2">
+        <div class="step"><b>2</b><h2 id="s2">일시불 구매</h2><em>사면 얼마인가</em></div>
+        <p class="hint">견적서 기준으로 <b>부가세 포함/별도 여부를 한쪽으로 통일</b>해 입력하세요.</p>
+        <div class="fields two">
+          <div class="field">
+            <label for="buyPrice">기기 구매가 <span>필수</span></label>
+            <div class="inputbox"><input id="buyPrice" data-money inputmode="numeric" autocomplete="off" placeholder="0"><span class="unit">원</span></div>
+          </div>
+          <div class="field">
+            <label for="buyInstall">설치·철거·배관비</label>
+            <div class="inputbox"><input id="buyInstall" data-money inputmode="numeric" autocomplete="off" placeholder="0"><span class="unit">원</span></div>
+            <p class="fhint">시스템에어컨은 배관·전기·타공비를 따로 받는 경우가 많습니다.</p>
+          </div>
+          <div class="field">
+            <label for="buyCare">연간 유지비 <span>수리·청소·소모품</span></label>
+            <div class="inputbox"><input id="buyCare" data-money inputmode="numeric" autocomplete="off" placeholder="0"><span class="unit">원</span></div>
+            <p class="fhint">정수기 필터, 공청기 필터, 에어컨 분해세척·가스충전 등 1년 기준.</p>
+          </div>
+          <div class="field">
+            <label for="buyWarranty">무상 보증기간 <span>년</span></label>
+            <div class="inputbox"><input id="buyWarranty" inputmode="numeric" autocomplete="off" value="2" placeholder="2"><span class="unit">년</span></div>
+            <p class="fhint">보증이 끝난 뒤부터 유지비가 발생하는 것으로 계산합니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- step 3 -->
+      <section class="card" aria-labelledby="s3">
+        <div class="step"><b>3</b><h2 id="s3">구독·렌탈</h2><em>매달 얼마인가</em></div>
+        <p class="hint">렌탈몰·상담 견적의 <b>월 렌탈료</b>와 <b>제휴카드 할인</b>을 그대로 넣으세요.</p>
+
+        <div style="margin-bottom:14px">
+          <label style="display:block;font-size:13px;font-weight:700;color:var(--body);margin-bottom:7px">계약 기간</label>
+          <div class="seg" id="monthsSeg" role="group" aria-label="계약 기간">
+            <button type="button" data-months="36" aria-pressed="false">36개월</button>
+            <button type="button" data-months="48" aria-pressed="false">48개월</button>
+            <button type="button" data-months="60" aria-pressed="true">60개월</button>
+            <button type="button" data-months="custom" aria-pressed="false">직접 입력</button>
+          </div>
+          <div class="inputbox" id="monthsCustomBox" style="display:none;margin-top:8px;max-width:210px">
+            <input id="monthsCustom" inputmode="numeric" autocomplete="off" placeholder="개월" aria-label="계약 기간 직접 입력"><span class="unit">개월</span>
+          </div>
+        </div>
+
+        <div class="fields two">
+          <div class="field">
+            <label for="rentFee">월 구독료 <span>필수</span></label>
+            <div class="inputbox"><input id="rentFee" data-money inputmode="numeric" autocomplete="off" placeholder="0"><span class="unit">원</span></div>
+          </div>
+          <div class="field">
+            <label for="rentCard">제휴카드 월 할인</label>
+            <div class="inputbox"><input id="rentCard" data-money inputmode="numeric" autocomplete="off" placeholder="0"><span class="unit">원</span></div>
+            <p class="fhint">전월 실적·할인 한도 등 조건이 붙습니다. 실제 적용액만 넣으세요.</p>
+          </div>
+        </div>
+
+        <div class="togglerow" style="margin-top:12px">
+          <span class="t">무상 A/S·정기케어 포함
+            <small>포함이면 유지비 0원, 미포함이면 일시불의 연간 유지비를 그대로 적용합니다.</small>
+          </span>
+          <button type="button" class="switch" id="careSwitch" role="switch" aria-checked="true" aria-label="무상 A/S·정기케어 포함"></button>
+        </div>
+      </section>
+
+      <!-- step 4 -->
+      <section class="card" aria-labelledby="s4">
+        <div class="step"><b>4</b><h2 id="s4">사업자 / 개인</h2><em>경비 처리 효과 참고</em></div>
+        <p class="hint">사업자(개인사업자·법인)라면 렌탈료를 <b>비용으로 처리</b>할 때의 세금 효과를 참고용으로 함께 보여드립니다.</p>
+        <div class="seg" id="bizSeg" role="group" aria-label="사업자 구분">
+          <button type="button" data-biz="0" aria-pressed="true">개인(가정)</button>
+          <button type="button" data-biz="1" aria-pressed="false">사업자</button>
+        </div>
+        <div id="bizBox" style="display:none;margin-top:12px">
+          <div class="fields two">
+            <div class="field">
+              <label for="taxRate">적용 세율 <span>참고용</span></label>
+              <div class="inputbox"><input id="taxRate" inputmode="numeric" autocomplete="off" value="24" placeholder="24"><span class="unit">%</span></div>
+              <p class="fhint">개인사업자 종합소득세 한계세율은 과세표준에 따라 15~38%입니다. 지방소득세는 별도입니다.</p>
+            </div>
+            <div class="field">
+              <label for="depYears">감가상각 내용연수 <span>년</span></label>
+              <div class="inputbox"><input id="depYears" inputmode="numeric" autocomplete="off" value="5" placeholder="5"><span class="unit">년</span></div>
+              <p class="fhint">일시불 구매도 감가상각으로 비용 인정됩니다. 업종·자산에 따라 다릅니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ RESULT COLUMN ============ -->
+    <aside class="col-result">
+      <section class="card result" id="resultCard" aria-labelledby="rt">
+        <div class="rtitle">
+          <h2 id="rt">비교 결과</h2>
+          <span class="live"><i></i><span id="liveTxt">입력 대기</span></span>
+        </div>
+
+        <div class="verdict" id="verdict" aria-live="polite">
+          <span class="vlabel" id="vLabel">금액을 입력해 주세요</span>
+          <strong class="vmain" id="vMain">—</strong>
+          <span class="vsub" id="vSub">기기 구매가와 월 렌탈료만 넣으면 바로 비교됩니다.</span>
+        </div>
+
+        <div class="cmp">
+          <div class="cmpcard buycard" id="cardBuy">
+            <span class="badgew" id="winBuy" style="display:none">유리</span>
+            <span class="cap"><i></i>일시불 구매</span>
+            <div class="amount" id="buyTotal">—<small>원</small></div>
+            <div class="sub" id="buySub">초기 목돈 —<br>월 환산 —</div>
+          </div>
+          <div class="cmpcard rentcard" id="cardRent">
+            <span class="badgew" id="winRent" style="display:none">유리</span>
+            <span class="cap"><i></i>구독·렌탈</span>
+            <div class="amount" id="rentTotal">—<small>원</small></div>
+            <div class="sub" id="rentSub">월 —<br>월 환산 —</div>
+          </div>
+        </div>
+
+        <div class="bars">
+          <div class="bar">
+            <div class="bl"><span>일시불 총액</span><b id="barBuyVal">—</b></div>
+            <div class="track"><div class="fill buy" id="barBuy"></div></div>
+          </div>
+          <div class="bar">
+            <div class="bl"><span>구독 총액</span><b id="barRentVal">—</b></div>
+            <div class="track"><div class="fill rent" id="barRent"></div></div>
+          </div>
+        </div>
+
+        <div class="bd" id="breakdown">
+          <div class="row head"><span>계산 내역</span><b id="bdPeriod">—</b></div>
+          <div class="row"><span>비교 기간</span><b id="bdYears">—</b></div>
+          <div class="row"><span>일시불 : 기기+설치</span><b id="bdBuyBase">—</b></div>
+          <div class="row"><span>일시불 : 유지비</span><b id="bdBuyCare">—</b></div>
+          <div class="row"><span>일시불 : 잔존가치 차감</span><b id="bdBuyRes">—</b></div>
+          <div class="row"><span>구독 : 납부 총액</span><b id="bdRentPay">—</b></div>
+          <div class="row"><span>구독 : 카드 할인 차감</span><b id="bdRentCard">—</b></div>
+          <div class="row" id="rowTaxBuy" style="display:none"><span>사업자 : 일시불 비용인정</span><b id="bdTaxBuy">—</b></div>
+          <div class="row" id="rowTaxRent" style="display:none"><span>사업자 : 구독 비용인정</span><b id="bdTaxRent">—</b></div>
+          <div class="row" id="rowAfter" style="display:none"><span>세후 체감(일시불/구독)</span><b id="bdAfter">—</b></div>
+        </div>
+
+        <p class="sum" id="summary">왼쪽에 금액을 입력하면 <b>어느 쪽이 얼마나 유리한지</b>와 <b>손익분기점</b>이 여기에 정리됩니다.</p>
+
+        <div class="rbtns">
+          <button type="button" id="copyBtn">결과 복사</button>
+          <button type="button" class="ghost" id="resetBtn">처음부터</button>
+        </div>
+
+        <details class="method">
+          <summary>계산 방법과 가정</summary>
+          <div class="mbody">
+            <ul>
+              <li>· 비교 기간 = 계약 기간(개월÷12년). 두 방식의 같은 기간 비용을 비교합니다.</li>
+              <li>· 일시불 총액 = 기기 구매가 + 설치비 + <code>(비교기간 − 무상보증)</code>×연간 유지비 − 잔존가치</li>
+              <li>· 구독 총액 = <code>(월 구독료 − 카드 할인)</code>×계약개월 (+ 무상케어 미포함 시 연간 유지비×비교기간)</li>
+              <li>· 사업자 모드 = 렌탈료 전액을 비용으로 보는 단순 참고 계산. 일시불은 감가상각(내용연수 가정)으로 나눠 비용 인정하고, 부가세 매입세액공제는 양쪽 모두 적용된다고 가정했습니다. 실제 처리는 세무 전문가 확인이 필요합니다.</li>
+              <li>· 손익분기점 = 렌탈료 누적액이 일시불 총액과 같아지는 개월 수(세금 효과 제외 금액 기준).</li>
+              <li>· 이 계산기는 계약 조건·모델 단가를 제공하지 않습니다. 지앤제이시스템의 B2B 공급가·마진은 표시하지 않습니다.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+    </aside>
+  </div>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>숫자는 계산기로, 실제 조건은 상담으로</h2>
+    <p>설치 환경(배관 길이·전기 용량·층고)과 계약 조건에 따라 월 렌탈료가 달라집니다.
+      현장 실사 후 <b style="color:#fff">세금계산서 발행·B2B 렌탈 설계</b>까지 맞춰 드립니다.</p>
+    <div class="ctabtn">
+      <a class="p1" href="tel:050713496296">📞 0507-1349-6296</a>
+      <a class="p2" href="https://pf.kakao.com/_Fgpuxj/chat" target="_blank" rel="noopener">💬 카카오톡 상담</a>
+      <a class="p3" href="https://gnjsystem.co.kr" target="_blank" rel="noopener">렌탈몰 바로가기</a>
+    </div>
+    <p class="tel">상담 가능 시간 안내는 카카오톡 채널 공지를 참고해 주세요.</p>
+  </section>
+
+  <p class="disc">
+    <b>참고용 안내</b> · 이 계산기는 입력한 금액을 단순 비교하는 도구이며, 실제 계약서·세무 처리·제휴카드 약관에 따라 결과가 달라질 수 있습니다.
+    예시 금액은 계산 방법을 보여주기 위한 임의 값으로 특정 제품의 실제 판매가가 아닙니다.
+    개인정보를 수집·저장하지 않으며, 입력값은 사용자의 브라우저 안에서만 계산됩니다.<br>
+    지앤제이시스템 · 대표 송찬홍 · 전북 전주시 완산구 따박골6길 41-19, 1층 102호 · 대표전화 0507-1349-6296
+  </p>
+</div>
+</main>
+
+<div class="mbar">
+  <span class="mtext" id="mText">금액 입력 → 결과 확인<small>구독 vs 일시불 총액 비교</small></span>
+  <a class="top" href="#resultCard">결과</a>
+  <a class="call" href="tel:050713496296">전화 상담</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var PRESETS = [
+    { id:'sys4way', name:'시스템에어컨', months:60, ex:{price:2200000, install:500000, care:250000, fee:85000},
+      tip:'4WAY 실내기 1대 기준 예시' },
+    { id:'wall', name:'벽걸이 에어컨', months:60, ex:{price:1100000, install:250000, care:150000, fee:33000},
+      tip:'가정용 벽걸이 1대 기준 예시' },
+    { id:'stand', name:'스탠드 에어컨', months:60, ex:{price:2400000, install:300000, care:200000, fee:59000},
+      tip:'거실용 스탠드 1대 기준 예시' },
+    { id:'fridge', name:'냉장고', months:60, ex:{price:2600000, install:0, care:120000, fee:49000},
+      tip:'양문형 800~900L급 예시' },
+    { id:'kimchi', name:'김치냉장고', months:60, ex:{price:2000000, install:0, care:120000, fee:39000},
+      tip:'뚜껑형·스탠드형 예시' },
+    { id:'laundry', name:'세탁기·건조기', months:60, ex:{price:2300000, install:100000, care:180000, fee:45000},
+      tip:'세탁기+건조기 2대 예시' },
+    { id:'water', name:'정수기', months:36, ex:{price:1200000, install:100000, care:300000, fee:29900},
+      tip:'필터 교체형, 필터비 포함 예시' },
+    { id:'air', name:'공기청정기', months:36, ex:{price:900000, install:0, care:200000, fee:23900},
+      tip:'필터 교체 비용 포함 예시' },
+    { id:'board', name:'전자칠판', months:48, ex:{price:4500000, install:600000, care:300000, fee:120000},
+      tip:'학교·기관 86인치급 예시' },
+    { id:'custom', name:'직접 입력', months:60, ex:null, tip:'금액을 직접 입력합니다' }
+  ];
+
+  var $ = function(id){ return document.getElementById(id); };
+  var money = function(v){ return Math.round(v).toLocaleString('ko-KR'); };
+  var num = function(el){
+    if(!el) return 0;
+    var d = String(el.value).replace(/[^0-9]/g,'');
+    return d ? parseInt(d,10) : 0;
+  };
+  var clampNum = function(v, min, max){ return Math.min(max, Math.max(min, v)); };
+
+  var state = {
+    preset: 'sys4way',
+    months: 60,
+    biz: false,
+    careIncluded: true,
+    example: true
+  };
+
+  /* ---------- preset chips ---------- */
+  var chipHost = $('presetChips');
+  PRESETS.forEach(function(p){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.setAttribute('aria-pressed', p.id === state.preset ? 'true' : 'false');
+    b.dataset.preset = p.id;
+    b.innerHTML = p.name;
+    b.title = p.tip;
+    b.addEventListener('click', function(){ applyPreset(p.id); });
+    chipHost.appendChild(b);
+  });
+
+  function setPressed(host, attr, value){
+    [].forEach.call(host.children, function(el){
+      el.setAttribute('aria-pressed', String(el.getAttribute(attr) === String(value)));
+    });
+  }
+
+  function applyPreset(id){
+    var p = null;
+    for(var i=0;i<PRESETS.length;i++){ if(PRESETS[i].id === id) p = PRESETS[i]; }
+    if(!p) return;
+    state.preset = id;
+    setPressed(chipHost, 'data-preset', id);
+
+    if(p.ex){
+      state.example = true;
+      $('buyPrice').value = money(p.ex.price);
+      $('buyInstall').value = money(p.ex.install);
+      $('buyCare').value = money(p.ex.care);
+      $('rentFee').value = money(p.ex.fee);
+      $('rentCard').value = '0';
+      setMonths(p.months);
+    } else {
+      state.example = false;
+      ['buyPrice','buyInstall','buyCare','rentFee','rentCard'].forEach(function(k){ $(k).value = ''; });
+    }
+    $('exNotice').classList.toggle('on', state.example && p.ex !== null);
+    compute();
+  }
+
+  function setMonths(m, forceCustom){
+    state.months = m;
+    var isPreset = (m === 36 || m === 48 || m === 60);
+    var custom = !!forceCustom || !isPreset;
+    [].forEach.call($('monthsSeg').children, function(b){
+      var v = b.getAttribute('data-months');
+      b.setAttribute('aria-pressed', String(custom ? v === 'custom' : v === String(m)));
+    });
+    if(custom) $('monthsCustom').value = String(m);
+    $('monthsCustomBox').style.display = custom ? 'flex' : 'none';
+  }
+
+  /* ---------- money input formatting ---------- */
+  [].forEach.call(document.querySelectorAll('[data-money]'), function(el){
+    el.addEventListener('input', function(){
+      var caret = el.selectionStart;
+      var before = String(el.value).slice(0, caret).replace(/[^0-9]/g,'').length;
+      var digits = String(el.value).replace(/[^0-9]/g,'').slice(0, 12);
+      var val = digits ? parseInt(digits,10) : 0;
+      el.value = digits ? money(val) : '';
+      // restore caret by digit count
+      var pos = 0, seen = 0;
+      if(digits){
+        while(pos < el.value.length && seen < before){
+          if(/[0-9]/.test(el.value.charAt(pos))) seen++;
+          pos++;
+        }
+      }
+      try{ el.setSelectionRange(pos, pos); }catch(e){}
+      state.example = false;
+      $('exNotice').classList.remove('on');
+      compute();
+    });
+  });
+
+  ['buyWarranty','taxRate','depYears'].forEach(function(k){
+    var el = $(k);
+    if(!el) return;
+    el.addEventListener('input', function(){
+      el.value = String(el.value).replace(/[^0-9]/g,'').slice(0,3);
+      compute();
+    });
+  });
+
+  $('monthsCustom').addEventListener('input', function(){
+    this.value = String(this.value).replace(/[^0-9]/g,'').slice(0,3);
+    state.months = clampNum(num(this) || 1, 1, 240);
+    compute();
+  });
+
+  /* ---------- months segmented ---------- */
+  [].forEach.call($('monthsSeg').children, function(b){
+    b.addEventListener('click', function(){
+      var v = b.getAttribute('data-months');
+      if(v === 'custom'){
+        setMonths(state.months || 60, true);
+        $('monthsCustom').focus();
+      } else {
+        setMonths(parseInt(v,10));
+      }
+      compute();
+    });
+  });
+
+  /* ---------- biz toggle ---------- */
+  [].forEach.call($('bizSeg').children, function(b){
+    b.addEventListener('click', function(){
+      state.biz = b.getAttribute('data-biz') === '1';
+      setPressed($('bizSeg'), 'data-biz', state.biz ? '1' : '0');
+      $('bizBox').style.display = state.biz ? 'block' : 'none';
+      compute();
+    });
+  });
+
+  /* ---------- care toggle ---------- */
+  $('careSwitch').addEventListener('click', function(){
+    state.careIncluded = !state.careIncluded;
+    this.setAttribute('aria-checked', String(state.careIncluded));
+    compute();
+  });
+
+  /* ---------- clear example ---------- */
+  $('clearEx').addEventListener('click', function(){
+    ['buyPrice','buyInstall','buyCare','rentFee','rentCard'].forEach(function(k){ $(k).value = ''; });
+    state.example = false;
+    $('exNotice').classList.remove('on');
+    compute();
+  });
+
+  $('resetBtn').addEventListener('click', function(){
+    state.biz = false; state.careIncluded = true;
+    setPressed($('bizSeg'), 'data-biz', '0');
+    $('bizBox').style.display = 'none';
+    $('careSwitch').setAttribute('aria-checked', 'true');
+    $('buyWarranty').value = '2';
+    $('taxRate').value = '24';
+    $('depYears').value = '5';
+    applyPreset('sys4way');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ---------- core calculation (pure) ---------- */
+  function calculate(s){
+    var months = clampNum(Math.round(s.months || 0), 1, 240);
+    var years = months / 12;
+
+    var price = Math.max(0, s.price);
+    var install = Math.max(0, s.install);
+    var care = Math.max(0, s.care);
+    var warranty = clampNum(s.warranty, 0, 30);
+    var residualRate = clampNum(s.residualRate || 0, 0, 100);
+
+    var fee = Math.max(0, s.fee);
+    var card = Math.max(0, s.card);
+    var careIncluded = !!s.careIncluded;
+
+    var careYears = Math.max(0, years - warranty);
+    var buyBase = price + install;
+    var buyCareTotal = careYears * care;
+    var residual = price * residualRate / 100;
+    var buyGross = Math.max(0, buyBase + buyCareTotal - residual);
+
+    var rentMonthlyNet = Math.max(0, fee - card);
+    var rentPay = fee * months;
+    var rentCardTotal = Math.min(card, fee) * months;
+    var rentCareTotal = 0;
+    if(!careIncluded && price + fee > 0) rentCareTotal = care * years;
+    var rentGross = rentMonthlyNet * months + rentCareTotal;
+
+    var tax = { on:false, rate:0, buy:0, rent:0 };
+    var buyNet = buyGross, rentNet = rentGross;
+    if(s.biz){
+      var rate = clampNum(s.rate, 0, 60) / 100;
+      var depYears = clampNum(s.depYears, 1, 20);
+      var buyDeductBase = buyBase * Math.min(1, years / depYears) + buyCareTotal;
+      tax.on = true; tax.rate = rate * 100;
+      tax.buy = buyDeductBase * rate;
+      tax.rent = rentNet * rate;
+      buyNet = Math.max(0, buyGross - tax.buy);
+      rentNet = Math.max(0, rentGross - tax.rent);
+    }
+
+    var buyFinal = s.biz ? buyNet : buyGross;
+    var rentFinal = s.biz ? rentNet : rentGross;
+
+    var diff = rentFinal - buyFinal;          // >0 : 구독이 비쌈
+    var absDiff = Math.abs(diff);
+    var base = Math.max(buyFinal, rentFinal, 1);
+    var diffPct = absDiff / base * 100;
+
+    var winner = 'none';
+    if(buyFinal > 0 || rentFinal > 0){
+      if(diffPct < 2) winner = 'same';
+      else winner = diff > 0 ? 'buy' : 'rent';
+    }
+
+    var rentMonthlyCash = rentMonthlyNet + (careIncluded ? 0 : care / 12);
+    var breakeven = rentMonthlyCash > 0 ? Math.ceil(buyGross / rentMonthlyCash) : null;
+
+    return {
+      months:months, years:years,
+      buyBase:buyBase, buyCareTotal:buyCareTotal, residual:residual,
+      buyGross:buyGross, rentPay:rentPay, rentCardTotal:rentCardTotal, rentCareTotal:rentCareTotal,
+      rentGross:rentGross, buyFinal:buyFinal, rentFinal:rentFinal,
+      buyMonthly: buyFinal / months, rentMonthly: rentFinal / months,
+      diff:diff, absDiff:absDiff, diffPct:diffPct, winner:winner,
+      tax:tax, breakeven:breakeven, rentMonthlyCash:rentMonthlyCash,
+      empty: (price + fee === 0)
+    };
+  }
+
+  /* ---------- render ---------- */
+  function readState(){
+    var monthsInput = state.months;
+    return {
+      months: monthsInput,
+      price: num($('buyPrice')),
+      install: num($('buyInstall')),
+      care: num($('buyCare')),
+      warranty: num($('buyWarranty')) || 0,
+      residualRate: 0,
+      fee: num($('rentFee')),
+      card: num($('rentCard')),
+      careIncluded: state.careIncluded,
+      biz: state.biz,
+      rate: num($('taxRate')) || 0,
+      depYears: num($('depYears')) || 1
+    };
+  }
+
+  function periodText(years){
+    var y = Math.floor(years + 1e-9);
+    var m = Math.round((years - y) * 12);
+    if(m === 12){ y += 1; m = 0; }
+    var out = '';
+    if(y > 0) out += y + '년';
+    if(m > 0) out += (out ? ' ' : '') + m + '개월';
+    return out || '0개월';
+  }
+
+  var lastResult = null;
+
+  function compute(){
+    var s = readState();
+    var r = calculate(s);
+    lastResult = { s:s, r:r };
+    var hasInput = !r.empty;
+
+    document.body.classList.toggle('ready', hasInput);
+
+    if(!hasInput){
+      $('liveTxt').textContent = '입력 대기';
+      $('vLabel').textContent = '금액을 입력해 주세요';
+      $('vMain').textContent = '—';
+      $('vSub').textContent = '기기 구매가와 월 렌탈료만 넣으면 바로 비교됩니다.';
+      $('verdict').className = 'verdict';
+      $('buyTotal').innerHTML = '—<small>원</small>';
+      $('rentTotal').innerHTML = '—<small>원</small>';
+      $('buySub').innerHTML = '초기 목돈 —<br>월 환산 —';
+      $('rentSub').innerHTML = '월 —<br>월 환산 —';
+      $('barBuy').style.width = '0%'; $('barRent').style.width = '0%';
+      $('barBuyVal').textContent = '—'; $('barRentVal').textContent = '—';
+      ['bdPeriod','bdYears','bdBuyBase','bdBuyCare','bdBuyRes','bdRentPay','bdRentCard','bdTaxBuy','bdTaxRent','bdAfter'].forEach(function(k){ $(k).textContent = '—'; });
+      ['rowTaxBuy','rowTaxRent','rowAfter'].forEach(function(k){ $(k).style.display = 'none'; });
+      $('cardBuy').classList.remove('win','buywin');
+      $('cardRent').classList.remove('win','buywin');
+      $('winBuy').style.display = 'none'; $('winRent').style.display = 'none';
+      $('summary').innerHTML = '왼쪽에 금액을 입력하면 <b>어느 쪽이 얼마나 유리한지</b>와 <b>손익분기점</b>이 여기에 정리됩니다.';
+      $('mText').innerHTML = '금액 입력 → 결과 확인<small>구독 vs 일시불 총액 비교</small>';
+      return;
+    }
+
+    $('liveTxt').textContent = '자동 계산됨';
+
+    var vLabel, vMain, vSub, vClass;
+    if(r.winner === 'rent'){
+      vClass = 'verdict rent';
+      vLabel = '구독·렌탈이 유리';
+      vMain  = '월 ' + money(r.absDiff / r.months) + '원 절약';
+      vSub   = periodText(r.years) + ' 총액 기준 구독이 ' + money(r.absDiff) + '원 적게 듭니다.';
+    } else if(r.winner === 'buy'){
+      vClass = 'verdict buy';
+      vLabel = '일시불 구매가 유리';
+      vMain  = '월 ' + money(r.absDiff / r.months) + '원 절약';
+      vSub   = periodText(r.years) + ' 총액 기준 일시불이 ' + money(r.absDiff) + '원 적게 듭니다.';
+    } else {
+      vClass = 'verdict same';
+      vLabel = '두 방식이 거의 같음';
+      vMain  = '차이 ' + money(r.diff) + '원';
+      vSub   = '총액 차이가 ' + r.diffPct.toFixed(1) + '% 수준입니다. 초기 목돈과 A/S 범위로 결정하세요.';
+    }
+    $('verdict').className = vClass;
+    $('vLabel').textContent = vLabel;
+    $('vMain').textContent = vMain;
+    $('vSub').textContent = vSub;
+
+    $('buyTotal').innerHTML = money(r.buyFinal) + '<small>원</small>';
+    $('rentTotal').innerHTML = money(r.rentFinal) + '<small>원</small>';
+    $('buySub').innerHTML = '초기 목돈 ' + money(r.buyBase) + '원<br>월 환산 ' + money(r.buyMonthly) + '원' +
+      (r.tax.on ? '<br>세후 참고 반영' : '');
+    $('rentSub').innerHTML = '월 ' + money(r.rentMonthlyCash) + '원 × ' + r.months + '개월' +
+      '<br>' + (r.rentCardTotal > 0 ? '카드 할인 반영 · 월 환산 ' : '월 환산 ') + money(r.rentMonthly) + '원';
+
+    var maxV = Math.max(r.buyFinal, r.rentFinal, 1);
+    $('barBuy').style.width = Math.max(4, r.buyFinal / maxV * 100) + '%';
+    $('barRent').style.width = Math.max(4, r.rentFinal / maxV * 100) + '%';
+    $('barBuyVal').textContent = money(r.buyFinal) + '원';
+    $('barRentVal').textContent = money(r.rentFinal) + '원';
+
+    $('cardBuy').classList.toggle('buywin', r.winner === 'buy');
+    $('cardRent').classList.toggle('win', r.winner === 'rent');
+    $('winBuy').style.display = r.winner === 'buy' ? 'block' : 'none';
+    $('winRent').style.display = r.winner === 'rent' ? 'block' : 'none';
+
+    $('bdPeriod').textContent = r.months + '개월 계약';
+    $('bdYears').textContent = periodText(r.years) + ' (' + r.months + '개월)';
+    $('bdBuyBase').textContent = money(r.buyBase) + '원';
+    $('bdBuyCare').textContent = '+' + money(r.buyCareTotal) + '원';
+    $('bdBuyRes').textContent = r.residual > 0 ? '−' + money(r.residual) + '원' : '0원';
+    $('bdRentPay').textContent = '+' + money(r.rentPay) + '원';
+    $('bdRentCard').textContent = r.rentCardTotal > 0 ? '−' + money(r.rentCardTotal) + '원' : '0원';
+    if(r.tax.on){
+      $('rowTaxBuy').style.display = 'flex';
+      $('rowTaxRent').style.display = 'flex';
+      $('rowAfter').style.display = 'flex';
+      $('bdTaxBuy').textContent = '−' + money(r.tax.buy) + '원';
+      $('bdTaxRent').textContent = '−' + money(r.tax.rent) + '원';
+      $('bdAfter').textContent = money(r.buyFinal) + ' / ' + money(r.rentFinal) + '원';
+      $('bdPeriod').textContent = r.months + '개월 계약 · 세전';
+    } else {
+      ['rowTaxBuy','rowTaxRent','rowAfter'].forEach(function(k){ $(k).style.display = 'none'; });
+    }
+
+    /* summary */
+    var parts = [];
+    if(r.winner === 'rent'){
+      parts.push('<b class="k">구독(렌탈)이 ' + money(r.absDiff) + '원 유리</b>합니다. 월 환산 <b>' + money(r.absDiff / r.months) + '원</b> 차이입니다.');
+    } else if(r.winner === 'buy'){
+      parts.push('<b class="k2">일시불 구매가 ' + money(r.absDiff) + '원 유리</b>합니다. 월 환산 <b>' + money(r.absDiff / r.months) + '원</b> 차이입니다.');
+    } else {
+      parts.push('두 방식 총액 차이는 <b>' + money(r.absDiff) + '원(' + r.diffPct.toFixed(1) + '%)</b>로 거의 같습니다.');
+    }
+    if(r.breakeven){
+      var beY = Math.floor(r.breakeven / 12), beM = r.breakeven % 12;
+      var beTxt = (beY > 0 ? beY + '년 ' : '') + (beM > 0 ? beM + '개월' : (beY > 0 ? '' : beM + '개월'));
+      if(r.breakeven <= r.months){
+        parts.push('렌탈료 누적액이 일시불 총액을 넘는 시점은 <b>' + beTxt + '(' + r.breakeven + '개월)</b>입니다. 계약 기간(' + r.months + '개월) 안에 이미 넘어섭니다.');
+      } else {
+        parts.push('렌탈료 누적액이 일시불 총액과 같아지는 시점은 <b>' + beTxt + '(' + r.breakeven + '개월)</b>으로, 계약 기간(' + r.months + '개월)보다 뒤입니다.');
+      }
+    }
+    if(!r.empty && r.buyBase > 0){
+      parts.push('초기 목돈은 일시불 <b>' + money(r.buyBase) + '원</b>, 구독 <b>0원</b>(보증금·설치 조건 별도)입니다.');
+    }
+    if(r.tax.on){
+      parts.push('사업자 경비 반영 시 세금 효과는 일시불 <b>−' + money(r.tax.buy) + '원</b>, 구독 <b>−' + money(r.tax.rent) + '원</b>으로 계산했습니다(세율 ' + Math.round(r.tax.rate) + '%, 참고용).');
+    }
+    parts.push('실제 계약은 설치 환경·약정 조건에 따라 달라지므로 <b>현장 실사 견적</b>으로 확인하세요.');
+    $('summary').innerHTML = parts.join(' ');
+
+    $('mText').innerHTML = (r.winner === 'rent' ? '구독이 ' : r.winner === 'buy' ? '일시불이 ' : '차이 ') +
+      (r.winner === 'same' ? money(r.absDiff) + '원' : money(r.absDiff) + '원 유리') +
+      '<small>' + r.months + '개월 총액 ' + money(Math.min(r.buyFinal, r.rentFinal)) + '원</small>';
+  }
+
+  /* ---------- copy ---------- */
+  $('copyBtn').addEventListener('click', function(){
+    if(!lastResult || lastResult.r.empty){ alert('먼저 금액을 입력해 주세요.'); return; }
+    var r = lastResult.r;
+    var lines = [
+      '[구독 vs 일시불 비교 · ' + r.months + '개월]',
+      '· 일시불 구매 총액: ' + money(r.buyFinal) + '원 (월 환산 ' + money(r.buyMonthly) + '원)',
+      '· 구독·렌탈 총액: ' + money(r.rentFinal) + '원 (월 환산 ' + money(r.rentMonthly) + '원)',
+      '· 차이: ' + (r.winner === 'rent' ? '구독이 ' : r.winner === 'buy' ? '일시불이 ' : '차이 ') + money(r.absDiff) + '원' +
+        (r.winner === 'same' ? '' : ' 유리'),
+      r.breakeven ? '· 손익분기: 렌탈 누적액이 일시불 총액과 같아지는 시점 ' + r.breakeven + '개월' : '',
+      '',
+      '지앤제이시스템 상담 0507-1349-6296',
+      'https://gnjsystem.github.io/memory/'
+    ].filter(Boolean);
+    var txt = lines.join('\n');
+    var done = function(){ var b = $('copyBtn'); var old = b.textContent; b.textContent = '복사되었습니다'; setTimeout(function(){ b.textContent = old; }, 1600); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy(txt, done); });
+    } else { fallbackCopy(txt, done); }
+  });
+
+  function fallbackCopy(txt, done){
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){ alert(txt); }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- init ---------- */
+  applyPreset('sys4way');
+  compute();
+
+  /* expose for automated checks */
+  window.__calc = { calculate: calculate, state: state, read: readState };
+})();
+</script>
+</body>
+</html>
